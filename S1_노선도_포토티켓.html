@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c8102e;--ind:#1d2b4f;--yel:#e0a400;--hanji:#f4eedf;--hink:#2a2520}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:#faf7f0;font:16px/1.55 "Noto Sans KR",sans-serif;padding:24px;display:flex;gap:24px;align-items:flex-start}
+.dc{height:14px;background-image:var(--dcp);background-size:42px 14px}
+.card{width:340px;position:relative;overflow:hidden;color:var(--hink);background-color:var(--hanji);background-image:var(--paper);background-size:260px 260px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 10px 22px -12px rgba(0,0,0,.45)}
+.slot{position:relative;display:block;background:rgba(255,255,255,.35);aspect-ratio:3/2}
+.pe{position:absolute;inset:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1.5px dashed #a8987a;color:#7a6c55;font-size:12px}
+.pe b{font-size:15px;color:var(--hink)}.pe svg{width:30px;height:30px}
+.hd{display:flex;align-items:center;gap:10px;padding:12px 16px}
+.ln{width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:900 20px "Noto Sans KR";flex:none}
+.t{font:400 19px/1.15 "Song Myung",serif;margin:0}.sec{font-size:11.5px;opacity:.75}
+.seal{background:var(--red);color:#fff6ea;display:grid;grid-template-columns:1fr 1fr;place-items:center;font:400 14px/1 "Song Myung",serif;width:44px;height:44px;padding:4px;border-radius:4px;box-shadow:inset 0 0 0 2px rgba(255,246,234,.85),inset 0 0 0 3px var(--red);transform:rotate(-4deg)}
+.sp{font-size:11px;text-align:center;padding:6px;border:1px dashed currentColor;border-radius:4px;opacity:.8;margin:0 16px 12px}
+.foot{display:grid;grid-template-columns:1fr 60px 44px;gap:10px;align-items:center;padding:10px 16px;border-top:1px solid #cbbf9f}
+.k{font-size:11px;opacity:.7}.v{font-weight:700;font-size:14px;line-height:1.25}
+.xf{display:inline-flex;gap:3px;vertical-align:middle}
+.xf i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 11px "Noto Sans KR"}
+.line{position:relative;padding:10px 16px 6px 58px}
+.line::before{content:"";position:absolute;left:30px;top:24px;bottom:58px;width:9px;border-radius:5px;background:var(--red)}
+.line::after{content:"";position:absolute;left:30px;bottom:18px;height:40px;border-left:9px dotted rgba(200,16,46,.4)}
+.stn{position:relative;padding:5px 0 11px;display:flex;justify-content:space-between;gap:8px}
+.stn::before{content:"";position:absolute;left:-34px;top:8px;width:17px;height:17px;border-radius:50%;background:var(--hanji);border:4px solid var(--red)}
+.stn.x::before{left:-38px;top:4px;width:25px;height:25px;border-radius:7px;border:4px solid var(--ind);box-shadow:0 0 0 3px var(--red)}
+.stn b{display:block;font:900 18px/1.2 "Noto Sans KR"}.stn span{font-size:12px;color:#5d584f}
+.no{font:700 11px "Noto Sans KR";border:1.5px solid var(--red);color:var(--red)!important;border-radius:10px;padding:0 6px;height:18px;white-space:nowrap}
+.next{padding:6px 0 0;font-size:12px;color:#7a6c55}
+</style></head><body>
+<div id="a"></div><div id="b"></div>
+<script>
+const enc=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+const dcp=`<svg xmlns='http://www.w3.org/2000/svg' width='42' height='14'><rect width='42' height='14' fill='#2e7d5b'/><rect width='42' height='2.5' fill='#1d2b4f'/><rect y='11.5' width='42' height='2.5' fill='#1d2b4f'/><circle cx='10' cy='7' r='4.4' fill='#c8102e'/><circle cx='10' cy='7' r='2.6' fill='#f3ecdc'/><circle cx='10' cy='7' r='1.2' fill='#f2b705'/><path d='M21 2.5 L26 7 L21 11.5 L16 7Z' fill='#f2b705'/><circle cx='32' cy='7' r='4.4' fill='#c8102e'/><circle cx='32' cy='7' r='2.6' fill='#f3ecdc'/><circle cx='32' cy='7' r='1.2' fill='#1d2b4f'/></svg>`;
+let sd=12345;const R=()=>(sd=sd*16807%2147483647)/2147483647;
+let fib="";for(let i=0;i<70;i++){const x=R()*260,y=R()*260,a=R()*Math.PI*2,l=12+R()*46,c=(R()-.5)*18;const x2=x+Math.cos(a)*l,y2=y+Math.sin(a)*l;fib+=`<path d='M${x.toFixed(1)} ${y.toFixed(1)} Q${((x+x2)/2+c).toFixed(1)} ${((y+y2)/2-c).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}' stroke='${R()>.5?"#b9a67f":"#ffffff"}' stroke-opacity='${(.18+R()*.3).toFixed(2)}' stroke-width='${(.4+R()*.8).toFixed(2)}' fill='none'/>`}
+const paper=`<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='7'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .42 0 0 0 0 .28 0 0 0 .13 0'/></filter><rect width='260' height='260' filter='url(#n)'/>${fib}</svg>`;
+document.documentElement.style.setProperty("--dcp",enc(dcp));document.documentElement.style.setProperty("--paper",enc(paper));
+const T={ja:{course:"聖水スロー散歩コース",visit:"ソウル 3回目",type:"のんびり・一つの街・カフェ",date:"2026.12.13 (土)",when:"日付",run:"距離・所要",xfer:"乗り換え",next:"次の回へ続く",spons:"フレーム提供：ソウル冬フェス (例)"},
+ko:{course:"성수 느린 산책 코스",visit:"서울 3회차",type:"느긋 · 한 동네 · 카페",date:"2026.12.13 (토)",when:"날짜",run:"거리 · 소요",xfer:"환승",next:"다음 회차로 이어짐",spons:"프레임 제공: 서울 겨울축제 (예시)"}};
+const P=[{ko:"서울숲",ja:"ソウルの森",en:"Seoul Forest",x:1},{ko:"수제화거리",ja:"手作り靴通り",en:"Shoe Street"},{ko:"카페거리",ja:"カフェ通り",en:"Café Street"},{ko:"뚝섬한강",ja:"トゥクソム漢江",en:"Ttukseom Hangang"}];
+const cam=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>`;
+const qr=seed=>{let s=seed,c="";const Q=()=>(s=s*16807%2147483647)/2147483647;const f=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#2a2520"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#f4eedf"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#2a2520"/>`;for(let y=0;y<21;y++)for(let x=0;x<21;x++){if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))continue;if(Q()>.52)c+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#2a2520"/>`}return `<svg viewBox="-1 -1 23 23" style="width:100%;display:block">${c}${f(0,0)}${f(14,0)}${f(0,14)}</svg>`};
+const card=l=>{const t=T[l];return `<div class="card"><div class="dc"></div><div class="slot"><span class="pe">${cam}<b>사진 추가</b><span>가로 3:2</span></span></div><div class="hd"><span class="ln">3</span><div><p class="t">${t.course}</p><div class="sec">${t.visit} · ${t.type}</div></div></div><div class="line">${P.map((p,i)=>`<div class="stn${p.x?" x":""}"><div><b>${p.ko}</b><span>${l==="ko"?p.en:p[l]}</span>${p.x?`<div style="margin-top:3px;font-size:11px;font-weight:700"><span class="xf"><i style="background:var(--yel)">1</i><i style="background:var(--ind)">2</i></span> ${t.xfer}</div>`:""}</div><span class="no">3-0${i+1}</span></div>`).join("")}<div class="next">${t.next}</div></div><div class="foot"><div><div class="k">${t.when}</div><div class="v">${t.date}</div><div class="k" style="margin-top:4px">${t.run}</div><div class="v">3.2km · 4h10m</div></div><div>${qr(7)}</div><div class="seal"><span>서</span><span>울</span><span>삼</span><span>회</span></div></div><div class="sp">${t.spons}</div><div class="dc"></div></div>`};
+document.getElementById("a").innerHTML=card("ko");document.getElementById("b").innerHTML=card("ja");
+</script></body></html>
