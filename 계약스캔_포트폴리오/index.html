@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>계약스캔 포트폴리오 · 김선정</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<script>
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash && !/edit/.test(location.search)) document.documentElement.classList.add('intro');
+</script>
+<style>
+/* VOICE: 조용하지만 정확한 기획자의 한 권. 큰 글자 몇 개와 사실만.
+   IDEA: 편집 디자인 잡지형 포트폴리오. 시그니처가 써지며 열리고, 실제 앱 화면을 폰 안에서 직접 스크롤해 본다.
+   PICTURE: 회색 판 없이 미색 바탕 위에 폰 틀만. 리서치 장은 여정 띠가 그림이 된다.
+   COLOUR/TYPE: 미색 바탕 #f5f5f2, 먹색 #121212. 강조색 없이 흑백. Archivo 넓은 폭 + Noto Sans KR.
+   MOTION: 표지 시그니처 쓰기 → 제목 한 글자씩. 스크롤하면 장면이 올라오고 숫자가 세어지고 여정 단계가 차례로 켜진다. */
+:root{color-scheme:light;--bg:#f5f5f2;--ink:#121212;--sub:#77756f;--line:#121212;--hair:#d6d4ce;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;font-size:17px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit}
+.en{font-family:Archivo,"Noto Sans KR",sans-serif;font-stretch:125%;letter-spacing:.06em;text-transform:uppercase}
+.disp{font-family:Archivo,"Noto Sans KR",sans-serif;font-stretch:125%;font-weight:900;line-height:.92;letter-spacing:-.01em;text-transform:uppercase;margin:0}
+.lab{font-family:Archivo,"Noto Sans KR",sans-serif;font-stretch:125%;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.lab.g{color:var(--sub);font-weight:500}
+.slide{min-height:100svh;position:relative;display:flex;flex-direction:column;border-bottom:1px solid var(--hair)}
+.pad{padding:clamp(28px,4.4vw,56px) clamp(20px,5vw,100px)}
+.top{display:flex;align-items:center;gap:40px;padding-bottom:18px;border-bottom:1.5px solid var(--line)}
+.top .me{margin-left:auto;font-family:Archivo,"Noto Sans KR",sans-serif;font-stretch:125%;font-weight:900;font-size:18px;letter-spacing:.01em;text-transform:uppercase}
+.top .me img{height:22px;width:auto;mix-blend-mode:multiply;margin-right:10px;vertical-align:-6px}
+.foot{display:flex;align-items:center;gap:36px;margin-top:auto;padding-top:28px}
+.foot i{flex:1;height:1px;background:var(--hair)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 26px;border:1.5px solid var(--ink);font-family:Archivo,"Noto Sans KR",sans-serif;font-stretch:125%;font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;background:transparent;white-space:nowrap;transition:background .25s,color .25s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+
+/* scroll progress */
+.prog{position:fixed;top:0;left:0;right:0;height:3px;background:var(--ink);transform-origin:0 50%;transform:scaleX(0);z-index:50}
+/* browser-style tab bar */
+.tabs{position:sticky;top:0;z-index:40;background:#e4e3de;padding:7px clamp(10px,3vw,40px) 0;transition:opacity .6s}
+.tabs-in{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.tabs-in::-webkit-scrollbar{display:none}
+.tabs-in{padding-right:0}
+.ed-open{position:absolute;right:clamp(10px,3vw,40px);top:11px;height:27px;padding:0 10px;border:1px solid #c3c1ba;border-radius:7px;background:transparent;color:#5a5852;font:500 12px/1 "Noto Sans KR",sans-serif;cursor:pointer}
+.ed-open:hover{background:var(--bg);color:var(--ink)}
+.ed-open{display:none}
+.tab{flex:0 0 auto;position:relative;display:flex;align-items:center;gap:8px;height:35px;padding:0 20px;border-radius:10px 10px 0 0;font-size:13.5px;color:#5a5852;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.tab i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.35}
+.tab + .tab::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:1px;background:#c3c1ba}
+.tab:hover{background:rgba(255,255,255,.5);color:var(--ink)}
+.tab:hover::before,.tab:hover + .tab::before,.tab.on::before,.tab.on + .tab::before{opacity:0}
+.tab.on{background:var(--bg);color:var(--ink);font-weight:700}
+.tab.on i{opacity:1}
+[id]{scroll-margin-top:42px}
+/* owner editor (#edit, Ctrl/⌘+Shift+E, or the ✎ 수정 button) */
+.editing [data-ek]:hover{outline:1px dashed #7d9be0;outline-offset:3px;cursor:pointer}
+.editing .ed-on,.editing .ed-on:hover{outline:2px solid #2f6fed;outline-offset:3px;cursor:text}
+.ed-panel{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:80;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 4px;max-width:calc(100vw - 20px);background:var(--ink);color:var(--bg);padding:9px 12px;border-radius:14px;font:13px/1.3 "Noto Sans KR",sans-serif;box-shadow:0 14px 34px -14px rgba(0,0,0,.55)}
+.ed-panel .ed-sel{font-weight:700;padding-right:6px;max-width:15em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ed-panel .grp{display:flex;align-items:center;gap:4px;padding-left:8px;margin-left:4px;border-left:1px solid rgba(245,245,242,.22)}
+.ed-panel button{font:inherit;font-weight:700;min-width:30px;height:30px;padding:0 9px;border:1px solid rgba(245,245,242,.3);border-radius:8px;background:transparent;color:var(--bg);cursor:pointer}
+.ed-panel button:hover{background:rgba(245,245,242,.14)}
+.ed-panel button.pri{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.ed-panel .ed-z{min-width:3.2em;text-align:center}
+.ed-panel .ed-msg{flex-basis:100%;text-align:center;font-size:12px;color:#c9c7c0;min-height:0}
+.ed-panel .ed-msg:empty{display:none}
+.ed-handle{position:fixed;z-index:81;background:#2f6fed;color:#fff;font:700 11px/1 "Noto Sans KR",sans-serif;padding:6px 9px;border-radius:6px 6px 6px 0;cursor:grab;touch-action:none;user-select:none}
+.ed-handle:active{cursor:grabbing}
+html:not(.intro) .skip{display:none}
+.cover{min-height:calc(100svh - 42px)}
+
+/* ── 01 cover ── */
+.cover{text-align:center;overflow:hidden}
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2vh 0}
+.cover .by{margin:0}
+.cover .ttl{font-size:clamp(52px,7.2vw,116px);font-weight:300;letter-spacing:-.02em}
+.cue{align-self:center;display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;font-size:11px}
+.cue i{display:block;width:1px;height:44px;background:linear-gradient(var(--ink) 50%,transparent 50%) 0 0/1px 200%;animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{from{background-position:0 100%}to{background-position:0 -100%}}
+/* overview */
+.ov-body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,8vh,100px) 0}
+.ov .sub{margin:0 0 22px;font-size:clamp(12px,1.1vw,15px);font-weight:700}
+.ov .why{margin:0;max-width:24em;font-size:clamp(26px,3vw,48px);line-height:1.45;font-weight:500;letter-spacing:-.025em}
+.ov .why b{font-weight:800}
+.ov .kr{margin:26px 0 0;color:var(--sub);font-size:16px;max-width:44em}
+.sig-cover{width:clamp(200px,24vw,360px);height:auto;mix-blend-mode:multiply;display:block;margin:0 auto -1.2vw}
+.intro .sig-cover{visibility:hidden} /* no finished signature before the pen starts drawing */
+.sig-cv{width:clamp(190px,24vw,370px);height:auto;aspect-ratio:845/221;display:block;margin:0 auto clamp(8px,1.4vw,20px);transform-origin:50% 50%;position:relative;z-index:5}
+.ttl{margin:0;font-family:"Noto Sans KR",sans-serif;font-weight:500;font-size:clamp(70px,11.5vw,190px);line-height:1.05;letter-spacing:-.04em;display:flex;justify-content:center}
+.ttl span{display:inline-block}
+.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--line);text-align:left}
+.toc a{display:block;text-decoration:none;padding:20px 22px 6px 0;position:relative}
+.toc a + a{padding-left:22px;border-left:1px solid var(--hair)}
+.toc .no{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:13px;letter-spacing:.1em}
+.toc b{display:block;margin-top:6px;font-size:17px}
+.toc span{display:block;color:var(--sub);font-size:14px;line-height:1.55;margin-top:2px}
+.toc a::after{content:"↓";position:absolute;right:0;top:18px;font-family:Archivo,sans-serif;transition:transform .3s var(--ease)}
+.toc a + a::after{right:0}
+.toc a:hover::after{transform:translateY(5px)}
+.toc a:hover b{text-decoration:underline;text-underline-offset:4px}
+.loc{margin-top:22px}
+
+/* ── phone frames (no grey backdrop) ── */
+.device{position:relative;width:100%;max-width:310px;aspect-ratio:540/1060;border-radius:30px;background:#fff;overflow:hidden;box-shadow:0 0 0 1px rgba(18,18,18,.12),0 40px 70px -40px rgba(18,18,18,.35);margin:0 auto;isolation:isolate}
+.device > img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.device .screen{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.device .screen::-webkit-scrollbar{display:none}
+.device .screen img{width:100%;display:block;padding-bottom:24%;box-sizing:content-box;background:#f7f7f5}
+.device .tab{position:absolute;left:0;right:0;bottom:0;pointer-events:none;z-index:2}
+.device .tab img{width:100%;display:block}
+.device .tab::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:28px;background:linear-gradient(transparent,rgba(247,247,245,.9))}
+.device .rail{position:absolute;right:5px;top:18px;bottom:26%;width:3px;border-radius:3px;background:rgba(18,18,18,.08);z-index:3}
+.device .thumb{position:absolute;left:0;right:0;top:0;border-radius:3px;background:rgba(18,18,18,.55);height:30%}
+.hint{position:absolute;left:50%;bottom:25%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);font-family:Archivo,"Noto Sans KR",sans-serif;font-stretch:115%;font-size:11.5px;font-weight:700;letter-spacing:.08em;padding:8px 14px 8px 12px;border-radius:99px;pointer-events:none;transition:opacity .35s,transform .35s;white-space:nowrap}
+.hint i{display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.device.moved .hint,.device.done .hint{opacity:0;transform:translate(-50%,8px)}
+.cap{margin:16px auto 0;max-width:310px;font-size:14px;line-height:1.55;text-align:left}
+.cap .lab{display:block;margin-bottom:2px}
+.cap span.g{color:var(--sub)}
+
+/* ── 02 project ── */
+.prof{display:grid;grid-template-columns:1fr minmax(0,.95fr) 1fr;gap:clamp(24px,4vw,80px);flex:1;padding-top:44px}
+.prof h2{font-size:clamp(30px,3.2vw,46px)}
+.prof h2 + .disp{color:var(--sub);font-weight:400;font-size:clamp(22px,2.3vw,32px);margin-top:6px;letter-spacing:.04em}
+.about{margin-top:auto}
+.about h3{font-size:clamp(22px,2vw,28px);line-height:1.4;margin:12px 0 14px;font-weight:800;letter-spacing:-.02em}
+.about p{margin:0;color:#3d3c38;font-size:16px;line-height:1.85}
+.about p + p{margin-top:12px}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ptab{margin-top:auto;display:flex;flex-direction:column}
+.ptab dl{margin:14px 0 26px;border-bottom:1.5px solid var(--line)}
+.ptab dl div{display:grid;grid-template-columns:8.5em 1fr;gap:16px;padding:15px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.ptab dl div:last-child{border-bottom:0}
+.ptab dt{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:600;font-size:13px;letter-spacing:.1em}
+.ptab dd{margin:0;text-align:right;font-size:15px}
+.ptab .btn{align-self:flex-start}
+
+/* ── 03 experience ── */
+.exp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(28px,5vw,100px);padding-top:44px}
+.exp .disp{font-size:clamp(36px,4.2vw,64px)}
+.disp{overflow-wrap:normal}
+.disp.ko{font-family:"Noto Sans KR",sans-serif;font-stretch:normal;font-weight:700;line-height:1.18;letter-spacing:-.035em;text-transform:none}
+.story .disp.ko{font-size:clamp(36px,4vw,64px)}
+.exp .disp.ko{font-size:clamp(34px,3.6vw,56px)}
+.prof .disp.ko.sub2{font-weight:500;letter-spacing:-.02em;font-size:clamp(20px,1.9vw,28px)}
+.rows{margin-top:30px;border-top:1.5px solid var(--line)}
+.rows div{display:grid;grid-template-columns:8em minmax(0,1fr) auto;gap:18px;padding:17px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.rows .d{color:var(--sub);font-family:Archivo,sans-serif;font-stretch:110%;font-size:14px;letter-spacing:.04em}
+.rows b{font-weight:700;font-size:16.5px}
+.rows .r{font-size:12.5px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px;align-content:start}
+.gal figure{margin:0}
+.gal .wide{grid-column:1/-1}
+.gal .wide img{width:100%;display:block;background:#fff;box-shadow:0 0 0 1px rgba(18,18,18,.1)}
+.gal .wide figcaption{margin-top:10px}
+.gal .device{max-width:210px;border-radius:22px}
+.gal .cap{max-width:210px}
+
+/* ── features ── */
+.feat{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);min-height:100svh;border-bottom:1px solid var(--hair)}
+.vis{display:flex;flex-direction:column;justify-content:center;gap:clamp(22px,3vh,36px);padding:clamp(28px,4vw,64px) clamp(20px,3.4vw,60px);border-right:1px solid var(--hair)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,40px);align-items:start}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;counter-reset:f}
+.flow::before{content:"";position:absolute;left:10%;right:10%;top:13px;height:1.5px;background:var(--ink);transform-origin:0 50%}
+.flow li{list-style:none;text-align:center;position:relative;font-size:13.5px;line-height:1.4;padding:0 4px}
+.flow li::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:28px;height:28px;margin:0 auto 8px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink);font-family:Archivo,sans-serif;font-weight:800;font-size:12px;position:relative}
+.flow li.k::before{background:var(--ink);color:var(--bg)}
+.flow li em{display:block;font-style:normal;color:var(--sub);font-size:12px}
+.flow{margin:0;padding:0}
+.story{display:flex;flex-direction:column}
+.story .hd{display:flex;justify-content:space-between;gap:20px}
+.story .disp{font-size:clamp(46px,5.6vw,92px);text-align:right;margin:clamp(36px,6vh,80px) 0 clamp(28px,4vh,44px)}
+.sar{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,2fr);gap:clamp(20px,3vw,48px);border-top:1.5px solid var(--line);padding-top:26px}
+.meta{color:var(--sub);font-size:15px;line-height:1.9}
+.meta b{display:block;margin-top:18px;color:var(--ink);font-weight:700}
+.sig-meta{display:block;width:96px;height:auto;mix-blend-mode:multiply;margin:0 0 6px -6px}
+.sar h4{margin:0;font-size:14px;letter-spacing:.02em;font-weight:700}
+.sar p{margin:4px 0 18px;font-size:16.5px;line-height:1.75}
+.nums{margin-top:auto;border-top:1px solid var(--hair);padding-top:34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.nums .n{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(40px,4vw,60px);line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.nums .n small{font-size:.5em;font-weight:700}
+.nums .k{margin-top:14px;color:var(--sub);letter-spacing:.02em;font-size:14px;font-weight:700}
+.nums .kk{font-size:13.5px;color:var(--sub);margin-top:2px}
+.fbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px;flex-wrap:wrap}
+/* one page after another: the story first, then its screens below (no side-by-side split) */
+.feat{grid-template-columns:minmax(0,1fr);min-height:auto}
+.feat .story{order:1;width:100%;max-width:1180px;margin:0 auto;box-sizing:border-box}
+.feat .story .disp{text-align:left}
+.feat .vis,.feat .jv{order:2;border-right:0;border-top:1px solid var(--hair);padding:clamp(40px,6vw,96px) clamp(20px,5vw,100px);align-items:center}
+.feat .vis > *,.feat .jv > *{width:100%;max-width:1080px}
+
+/* research visual: journey band */
+.jv{padding:clamp(24px,3.4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:22px;border-right:1px solid var(--hair)}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pc div{background:#fff;padding:18px 20px;box-shadow:0 0 0 1px var(--hair)}
+.pc b{display:block;font-size:17px}
+.pc span{font-size:12px;border:1px solid var(--sub);color:var(--sub);padding:0 6px;margin-left:6px;vertical-align:2px}
+.pc p{margin:8px 0 0;font-size:15px;line-height:1.65;color:#3d3c38}
+.band{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.st{background:#fff;box-shadow:0 0 0 1px var(--hair);padding:14px 8px 12px;text-align:center;display:flex;flex-direction:column;gap:8px;justify-content:space-between;min-height:130px}
+.st .no{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:22px}
+.st b{font-size:14px;line-height:1.35;font-weight:700}
+.st em{font-style:normal;font-size:11.5px;color:var(--sub)}
+.st.fix{background:var(--ink);color:var(--bg);box-shadow:none}
+.st.fix em{color:#c9c7c0}
+.st.part{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.jnote{font-size:14px;color:#55534d;margin:0}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ba div{background:#fff;box-shadow:0 0 0 1px var(--hair);padding:16px 18px;font-size:14.5px;line-height:1.65}
+.ba h5{margin:0 0 6px;font-size:15px}
+.ba p{margin:0}
+
+/* closing */
+.close .disp{font-size:clamp(40px,5.6vw,88px);font-weight:300;letter-spacing:.01em;margin-top:auto}
+.close .say{font-size:clamp(17px,1.6vw,20px);margin:26px 0 0;color:#2f2e2b}
+.next{margin-top:16px;font-size:15px;color:var(--sub)}
+.contact{margin-top:auto;border-top:1.5px solid var(--line);padding-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.contact p{margin:8px 0 0;font-size:15.5px}
+.contact a{text-decoration:none;border-bottom:1px solid currentColor}
+.fine{margin-top:28px;font-size:12.5px;color:var(--sub);line-height:1.7}
+.fine p{margin:0 0 2px}
+
+/* ── motion (only when the reader allows it) ── */
+@media (prefers-reduced-motion:no-preference){
+  /* intro: the signature is drawn stroke by stroke in the middle of the screen (same order as the app's opening),
+     then it settles into the cover and the rest of the cover rises in */
+  .intro .cover .by,.intro .cover .ttl span,.intro .cover .cue{opacity:0}
+  .intro .prog,.intro .tabs{opacity:0}
+  /* signature shrinks into place, then 계약스캔 forms under it */
+  .cover.go .ttl span{animation:form 1.1s calc(.45s + var(--i) * .11s) cubic-bezier(.2,.8,.2,1) both}
+  @keyframes form{from{opacity:0;transform:translateY(.28em) scale(.92);filter:blur(14px)}60%{filter:blur(0)}to{opacity:1;transform:none;filter:none}}
+  .cover.go .by{animation:fade 1s 1.4s both}
+  .cover.go .cue{animation:fade 1s 1.7s both}
+  .sig-cv.fly{transition:transform 1.15s cubic-bezier(.7,0,.2,1)}
+  .skip{position:fixed;right:20px;bottom:18px;z-index:60;background:none;border:0;font:600 11px/1 Archivo,"Noto Sans KR",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);cursor:pointer;padding:8px;transition:opacity .4s}
+  html:not(.intro) .skip{opacity:0;pointer-events:none}
+  @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+
+}
+
+@media (max-width:1000px){
+  .slide,.feat{min-height:auto}
+  .prof,.exp,.feat{grid-template-columns:minmax(0,1fr)}
+  .prof{padding-top:28px}
+  .stage{order:-1}
+  .about,.ptab{margin-top:0}
+  .vis,.jv{border-right:0;border-bottom:1px solid var(--hair)}
+  .story{padding-top:40px}
+  .story .disp{text-align:left}
+  .feat .vis,.feat .jv{order:2}
+  .cover{min-height:100svh}
+  .toc{grid-template-columns:minmax(0,1fr)}
+  .toc a + a{padding-left:0;border-left:0;border-top:1px solid var(--hair)}
+  .toc a{padding:14px 28px 12px 0}
+  .toc a::after{top:14px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .ttl,.cover .ttl{font-size:clamp(44px,14vw,60px)}
+  .top .me img{height:16px;margin-right:6px;vertical-align:-3px}
+  .top{gap:14px}.top .me{font-size:12px;white-space:nowrap}
+  .top > .lab.g{display:none}
+  .top > .lab{white-space:nowrap}
+  .rows div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .rows .r{color:var(--sub)}
+  .sar{grid-template-columns:minmax(0,1fr)}
+  .nums{gap:10px}
+  .nums .n{font-size:30px}
+  .nums .k{font-size:10.5px;letter-spacing:.04em;overflow-wrap:normal}
+  .pc,.ba,.contact{grid-template-columns:minmax(0,1fr)}
+  .band{grid-template-columns:minmax(0,1fr)}
+  .st{flex-direction:row;align-items:center;min-height:0;text-align:left;padding:10px 14px}
+  .st .no{font-size:16px;width:1.6em}
+  .st b{flex:1}
+  .ptab dl div{grid-template-columns:minmax(0,1fr)}
+  .ptab dd{text-align:left}
+  .foot{gap:16px}
+  .device{max-width:280px}
+  .duo{gap:12px}
+  .duo .device{border-radius:20px}
+  .duo .hint{font-size:10px;padding:6px 10px}
+  .flow li{font-size:11.5px}
+  .flow li em{display:none}
+  .gal{gap:20px 12px}
+}
+</style>
+</head>
+<body>
+<div class="prog" aria-hidden="true"></div>
+<button class="skip" type="button">Skip</button>
+<nav class="tabs" aria-label="바로 가기"><div class="tabs-in">
+  <a class="tab" href="#overview"><i></i>개요</a>
+  <a class="tab" href="#project"><i></i>프로젝트</a>
+  <a class="tab" href="#experience"><i></i>경험·역할</a>
+  <a class="tab" href="#product"><i></i>서비스</a>
+  <a class="tab" href="#research"><i></i>퍼소나·여정 분석</a>
+  <a class="tab" href="#redesign"><i></i>리디자인</a>
+  <a class="tab" href="#contact"><i></i>연락처</a>
+</div><button class="ed-open" type="button" title="글씨 수정 (저장은 작성자만)">✎ 수정</button></nav>
+
+<!-- 01 COVER -->
+<section class="slide cover pad" aria-label="표지">
+  <p class="by lab">Kim Sun Jeong · Portfolio 2026</p>
+  <div class="hero">
+    <img class="sig-cover" src="assets/signature.png" alt="계약스캔 시그니처 표시: 서명하듯 이어지는 한 줄 필기">
+    <h1 class="ttl" aria-label="계약스캔"><span style="--i:0" aria-hidden="true">계</span><span style="--i:1" aria-hidden="true">약</span><span style="--i:2" aria-hidden="true">스</span><span style="--i:3" aria-hidden="true">캔</span></h1>
+  </div>
+  <a class="cue lab g" href="#overview">Scroll<i></i></a>
+</section>
+
+<!-- OVERVIEW -->
+<section class="slide pad ov" id="overview" aria-label="이 포트폴리오가 보여 주는 것">
+  <div class="top"><span class="lab">Overview</span><span class="lab g">2026</span><span class="me"><img src="assets/signature.png" alt="">계약스캔 · Kim Sun Jeong</span></div>
+  <div class="ov-body">
+    <p class="sub en" data-rv>Service Portfolio · Planning · UX Research</p>
+    <p class="why" data-rv style="--d:.1s">알바·인턴 사회초년생은 근로계약서를 받아도 <b>조건이 법에 맞는지 판단할 기준이 없습니다.</b> 계약스캔은 서명하기 전에 그 기준을 휴대폰에서 바로 보여 주려고 만들었습니다.</p>
+    <p class="kr" data-rv style="--d:.2s">근로계약서 서명 전 근로조건 점검 지원 — 이 서비스를 어떻게 정의하고, 조사하고, 고쳤는지 담은 포트폴리오</p>
+  </div>
+  <nav class="toc" aria-label="이 포트폴리오가 보여 주는 것" data-rv style="--d:.3s">
+    <a href="#product" style="--i:0"><span class="no">01 · 서비스</span><b>무엇을 만들었나</b><span>AI가 읽고 코드가 법 조문으로 판정하는 점검 서비스</span></a>
+    <a href="#research" style="--i:1"><span class="no">02 · 리서치</span><b>왜 필요했나</b><span>공고 50건·커뮤니티 글 20건, 퍼소나와 7단계 여정</span></a>
+    <a href="#redesign" style="--i:2"><span class="no">03 · 리디자인</span><b>어떻게 고쳤나</b><span>놀라서 닫지 않도록 결과 화면을 차분하게</span></a>
+  </nav>
+  <p class="loc lab g">김선정 · K-뉴딜 아카데미 · AX Native Bootcamp 1기 · 대전</p>
+</section>
+
+<!-- 02 PROJECT -->
+<section class="slide pad" id="project" aria-label="프로젝트 개요">
+  <div class="top"><span class="lab">The Project</span><span class="lab g">2026.11</span><span class="me"><img src="assets/signature.png" alt="">계약스캔 · Kim Sun Jeong</span></div>
+  <div class="prof">
+    <div style="display:flex;flex-direction:column">
+      <h2 class="disp" data-rv style="font-family:'Noto Sans KR',sans-serif;font-weight:500;letter-spacing:-.03em">계약스캔</h2>
+      <p class="disp ko sub2" data-rv style="--d:.1s">프로젝트 개요</p>
+      <div class="about" data-rv style="--d:.2s">
+        <span class="lab">About</span>
+        <h3>근로계약서 서명 전<br>근로조건 점검 지원</h3>
+        <p>알바·인턴 사회초년생이 받은 근로계약서를 휴대폰으로 찍으면, 개인정보를 휴대폰 안에서 가린 뒤 AI가 33개 항목을 두 번 읽습니다. 사용자가 핵심 값을 확인하면 코드가 법 조문으로 위험·주의·참고를 판정하고, 근거 조문과 대응 방법을 보여 줍니다.</p>
+      </div>
+    </div>
+    <div class="stage" data-rv style="--d:.15s">
+      <div class="device scroll" role="region" aria-label="실제 서비스 점검 결과 화면, 스크롤 가능" tabindex="0">
+        <div class="screen"><img src="assets/app-result.jpg" alt="계약스캔 점검 결과 화면. 촬영·가리기·분석 단계, 위험 1·주의 0·참고 1 요약, 판정 카드와 근거 조문, 핵심 계약 조건이 이어진다."></div>
+        <div class="tab"><img src="assets/tabbar.png" alt=""></div>
+        <div class="rail" aria-hidden="true"><div class="thumb"></div></div>
+        <div class="hint" aria-hidden="true">Scroll <i></i></div>
+      </div>
+      <p class="cap"><span class="lab">Live screen</span>실제 서비스의 점검 결과 화면 <span class="g">· 폰 안을 스크롤해 보세요</span></p>
+    </div>
+    <div class="ptab" data-rv style="--d:.3s">
+      <span class="lab g">Project Facts</span>
+      <dl>
+        <div><dt>For</dt><dd>알바·인턴·수습·계약직<br>첫 근로계약서를 받는 사회초년생</dd></div>
+        <div><dt>Service</dt><dd>모바일 웹 · 로그인 없음</dd></div>
+        <div><dt>Features</dt><dd>계약서 점검 / 법 안내 8개 주제 / AI 질문</dd></div>
+        <div><dt>Built at</dt><dd>2026 대한민국 청년 CAREER FAIR<br>AI 해커톤 · 2인 팀</dd></div>
+        <div><dt>My part</dt><dd>소개서 · 퍼소나/고객 여정 분석 · UX/UI 시안</dd></div>
+      </dl>
+      <a class="btn" href="https://contract-check.zipry1.workers.dev">서비스 써 보기</a>
+    </div>
+  </div>
+  <div class="foot"><span class="lab">The Project</span><i></i><span class="lab">02</span></div>
+</section>
+
+<!-- 03 EXPERIENCE -->
+<section class="slide pad" id="experience" aria-label="경험">
+  <div class="top"><span class="lab">Experience</span><span class="lab g">2026</span><span class="me"><img src="assets/signature.png" alt="">계약스캔 · Kim Sun Jeong</span></div>
+  <div class="exp">
+    <div data-rv>
+      <h2 class="disp ko">경험과 역할</h2>
+      <p class="lab g" style="margin:16px 0 0">프로젝트 · 교육 · 도구</p>
+      <div class="rows">
+        <div><span class="d">2026.11</span><b>2026 대한민국 청년 CAREER FAIR AI 해커톤 · 계약스캔 (2인 팀)</b><span class="r lab">Planner</span></div>
+        <div><span class="d">2026</span><b>K-뉴딜 아카데미 · CJ올리브네트웍스 AX Native Bootcamp 1기(대전)</b><span class="r lab">Trainee</span></div>
+        <div><span class="d lab g">Role</span><b>프로젝트 소개서 · 퍼소나/고객 여정 분석 · UX/UI 수정</b><span></span></div>
+        <div><span class="d lab g">Methods</span><b>퍼소나 · 고객 여정 지도 · 교차검증 · 벤치마킹 · 5 Whys</b><span></span></div>
+        <div><span class="d lab g">Tools</span><b>Claude · PowerPoint · HTML/CSS 시안</b><span></span></div>
+      </div>
+    </div>
+    <div class="gal">
+      <figure class="wide" data-rv style="--d:.1s"><img src="assets/design.png" alt="계약스캔 설계도. 입력, 처리, 출력 세 구역에 상자 7개가 화살표로 이어진다."><figcaption class="lab g">Service map · 설계도</figcaption></figure>
+      <figure data-rv style="--d:.2s"><div class="device"><img src="assets/s2-confirm.jpg" alt="핵심 항목 확인 화면. 가린 계약서 사진과 AI가 읽은 값이 보인다."></div><figcaption class="cap"><span class="lab">Detail</span>값 확인 화면</figcaption></figure>
+      <figure data-rv style="--d:.3s"><div class="device"><img src="assets/s4-ask.jpg" alt="AI 질문 화면. 퇴직연금 질문에 조문 번호가 붙은 답이 보인다."></div><figcaption class="cap"><span class="lab">Detail</span>AI 질문 화면</figcaption></figure>
+    </div>
+  </div>
+  <div class="foot"><span class="lab">Career</span><i></i><span class="lab">03</span></div>
+</section>
+
+<!-- FEATURE 01 -->
+<section class="feat" id="product" aria-label="Feature 01 서비스">
+  <div class="vis">
+    <ol class="flow" aria-label="계약스캔이 동작하는 순서">
+      <li style="--i:0">촬영<em>계약서 사진</em></li>
+      <li style="--i:1">가리기<em>휴대폰 안에서</em></li>
+      <li style="--i:2" class="k">AI가 읽기<em>33개 항목 두 번</em></li>
+      <li style="--i:3">사람이 확인<em>핵심 값</em></li>
+      <li style="--i:4" class="k">코드가 판정<em>법 조문 기준</em></li>
+    </ol>
+    <div class="duo">
+      <div data-rv="l">
+        <div class="device scroll" role="region" aria-label="점검 결과 화면, 스크롤 가능" tabindex="0">
+          <div class="screen"><img src="assets/app-result.jpg" alt="점검 결과 화면 전체. 판정 요약과 판정 카드, 핵심 계약 조건."></div>
+          <div class="tab"><img src="assets/tabbar.png" alt=""></div>
+          <div class="rail" aria-hidden="true"><div class="thumb"></div></div>
+          <div class="hint" aria-hidden="true">Scroll <i></i></div>
+        </div>
+        <p class="cap"><span class="lab">Result</span>위험·주의·참고와 근거 조문</p>
+      </div>
+      <div data-rv="r" style="--d:.15s">
+        <div class="device scroll" role="region" aria-label="판정 상세 화면, 스크롤 가능" tabindex="0">
+          <div class="screen"><img src="assets/app-detail.jpg" alt="판정 상세 화면. 기본급만으로는 2027년 최저임금보다 낮다는 판정, 판정에 사용된 값, 근거 조문, 대응 방법이 이어진다."></div>
+          <div class="tab"><img src="assets/tabbar.png" alt=""></div>
+          <div class="rail" aria-hidden="true"><div class="thumb"></div></div>
+          <div class="hint" aria-hidden="true">Scroll <i></i></div>
+        </div>
+        <p class="cap"><span class="lab">Detail</span>판정에 쓴 값과 대응 방법</p>
+      </div>
+    </div>
+  </div>
+  <div class="story pad">
+    <div class="hd"><span class="lab">계약스캔 · Feature 01</span><span class="lab g">무엇을 만들었나</span></div>
+    <h2 class="disp ko" data-rv>AI는 읽고,<br>판정은 코드가</h2>
+    <div class="sar" data-rv style="--d:.1s">
+      <div class="meta"><img class="sig-meta" src="assets/signature.png" alt="계약스캔 시그니처">계약스캔<br>2026.11<br>Gemini · Cloudflare Workers<b>근로계약서 서명 전 근로조건 점검 지원</b></div>
+      <div>
+        <h4>상황</h4>
+        <p>알바·인턴 사회초년생은 근로계약서를 받아도 조건이 법에 맞는지 판단할 기준이 없습니다.</p>
+        <h4>한 일</h4>
+        <p>휴대폰에서 개인정보를 가린 사진만 보내고, AI는 33개 항목을 두 번 읽기만 합니다. 사람이 값을 확인하면 위법 여부는 코드가 법 조문으로 판정합니다.</p>
+        <h4>결과</h4>
+        <p>로그인 없이 휴대폰에서 위험·주의·참고와 근거 조문, 대응 방법까지 봅니다. 개발·배포는 팀원이, 나는 문제 정의와 화면 개선을 맡았습니다.</p>
+      </div>
+    </div>
+    <div class="nums" data-rv>
+      <div><div class="n"><span data-to="98.3" data-dec="1">98.3</span><small>%</small></div><div class="k lab g">인식 정확도</div><div class="kk">가상 계약서 사진 109장 · 팀 측정</div></div>
+      <div><div class="n"><span data-to="86.7" data-dec="1">86.7</span><small>%</small></div><div class="k lab g">손글씨 정확도</div><div class="kk">실제 손글씨 7장 · 팀 측정</div></div>
+      <div><div class="n"><span data-to="33">33</span></div><div class="k lab g">읽는 항목</div><div class="kk">AI가 두 번 읽는 항목</div></div>
+    </div>
+    <div class="fbar"><span class="lab">서비스</span><a class="btn" href="https://contract-check.zipry1.workers.dev">서비스 써 보기</a></div>
+  </div>
+</section>
+
+<!-- FEATURE 02 -->
+<section class="feat" id="research" aria-label="Feature 02 리서치">
+  <div class="jv">
+    <div class="pc" data-rv>
+      <div><b>문지후, 18세 첫 알바생<span>가정</span></b><p>첫 출근 날 사장님이 내민 계약서의 "수습 3개월 90%"를 몇 분 안에 판단해야 한다.</p></div>
+      <div><b>한서윤, 25세 전환형 인턴<span>가정</span></b><p>물어볼 상대가 곧 전환 평가자라, 이상해 보여도 묻지 못하고 서명한다.</p></div>
+    </div>
+    <div class="band" aria-label="고객 여정 지도 7단계">
+      <div class="st" style="--i:0"><span class="no">1</span><b>일자리 찾기</b><em>서비스 밖</em></div>
+      <div class="st part" style="--i:1"><span class="no">2</span><b>발견·탐색</b><em>일부 고침</em></div>
+      <div class="st part" style="--i:2"><span class="no">3</span><b>서명 요청</b><em>일부 고침</em></div>
+      <div class="st fix" style="--i:3"><span class="no">4</span><b>점검·가리기</b><em>내가 고친 단계</em></div>
+      <div class="st fix" style="--i:4"><span class="no">5</span><b>결과 이해</b><em>내가 고친 단계</em></div>
+      <div class="st" style="--i:5"><span class="no">6</span><b>대응</b><em>제안만</em></div>
+      <div class="st" style="--i:6"><span class="no">7</span><b>비교·재방문</b><em>손대지 못함</em></div>
+    </div>
+    <p class="jnote" data-rv>고객 여정 지도 7단계. 검정은 내가 시안으로 고친 단계, 테두리는 일부만 고친 단계입니다.</p>
+    <div class="ba" data-rv style="--d:.1s">
+      <div><h5>4 점검·가리기</h5><p>전: 무엇을 가릴지 혼자 판단 → 후: 단계 표시줄과 "가린 사진만 전송돼요" 안내</p></div>
+      <div><h5>5 결과 이해</h5><p>전: '위험'에 놀라 닫을 수 있음 → 후: "내가 확인한 값 기준의 결과예요"와 펼치는 판정 카드</p></div>
+    </div>
+  </div>
+  <div class="story pad">
+    <div class="hd"><span class="lab">계약스캔 · Feature 02</span><span class="lab g">왜 필요했나</span></div>
+    <h2 class="disp ko" data-rv>서명 직전,<br>어디서 막힐까</h2>
+    <div class="sar" data-rv style="--d:.1s">
+      <div class="meta">알바천국 공개 자료<br>2026.11.18 — 21<br>퍼소나 · 고객 여정 지도<b>근거</b></div>
+      <div>
+        <h4>상황</h4>
+        <p>소개서에서 서비스가 필요한 근거가 인식 정확도 숫자뿐이었습니다.</p>
+        <h4>한 일</h4>
+        <p>알바천국 공고 50건과 커뮤니티 글 20건을 직접 모아 세고, 모든 주장에 데이터·추정·가정을 나눠 표시했습니다.</p>
+        <h4>결과</h4>
+        <p>모은 글 가운데 계약서를 직접 묻는 글은 없었습니다. 표본이 작아 결론이 아닌 단서로만 보고, 알바생은 '수습·해고' 같은 상황으로 고민한다는 가정 아래 서비스 입구를 상황 질문으로 제안했습니다.</p>
+      </div>
+    </div>
+    <div class="nums" data-rv>
+      <div><div class="n"><span data-to="50">50</span><small>건</small></div><div class="k lab g">살펴본 공고</div><div class="kk">알바천국 채용정보 첫 페이지 · 1회 수집</div></div>
+      <div><div class="n"><span data-to="20">20</span><small>건</small></div><div class="k lab g">읽은 커뮤니티 글</div><div class="kk">동네알바톡 최근 글 · 1회 수집</div></div>
+      <div><div class="n"><span data-to="7">7</span><small>단계</small></div><div class="k lab g">고객 여정</div><div class="kk">그중 4·5단계를 고침</div></div>
+    </div>
+    <div class="fbar"><span class="lab">리서치</span><a class="btn" href="https://claude.ai/artifact/1VscZAbdPqt4VKXnzzimUq">퍼소나·여정지도 보기</a></div>
+  </div>
+</section>
+
+<!-- FEATURE 03 -->
+<section class="feat" id="redesign" aria-label="Feature 03 리디자인">
+  <div class="vis">
+    <div class="duo">
+      <div data-rv="l">
+        <div class="device scroll" role="region" aria-label="지금 서비스의 결과 화면, 스크롤 가능" tabindex="0">
+          <div class="screen"><img src="assets/app-result.jpg" alt="지금 서비스의 점검 결과 화면. 숫자 요약 아래 판정 카드가 이어진다."></div>
+          <div class="tab"><img src="assets/tabbar.png" alt=""></div>
+          <div class="rail" aria-hidden="true"><div class="thumb"></div></div>
+          <div class="hint" aria-hidden="true">Scroll <i></i></div>
+        </div>
+        <p class="cap"><span class="lab">Before</span>지금 서비스의 결과 화면</p>
+      </div>
+      <div data-rv="r" style="--d:.2s">
+        <div class="device" style="aspect-ratio:390/844"><img src="assets/s5-redesign.png" alt="내가 만든 결과 화면 시안. 촬영·가리기·분석 단계 표시줄과 눌러서 펼치는 판정 카드가 보인다."></div>
+        <p class="cap"><span class="lab">After</span>내가 만든 시안 <span class="g">· 가상 값</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="story pad">
+    <div class="hd"><span class="lab">계약스캔 · Feature 03</span><span class="lab g">어떻게 고쳤나</span></div>
+    <h2 class="disp ko" data-rv>놀라지 않고<br>읽히는 결과</h2>
+    <div class="sar" data-rv style="--d:.1s">
+      <div class="meta">리디자인 시안<br>2026.11.23<br>HTML 시안 · 구성안 A·B·C<b>화면 개선</b></div>
+      <div>
+        <h4>상황</h4>
+        <p>가리기 단계에서는 무엇을 가릴지 혼자 정해야 했고, 결과 화면에서는 '위험'에 놀라 닫을 수 있었습니다.</p>
+        <h4>한 일</h4>
+        <p>단계 표시줄과 펼치는 판정 카드를 넣고, 화면을 거의 흑백 + 파랑 하나로 줄였습니다. 위험·주의·참고 색은 판정에만 썼습니다.</p>
+        <h4>결과</h4>
+        <p>구성안 A·B·C로 10개 화면을 만들었습니다. 마감 뒤 화면 변경 금지 규칙 때문에 실제 서비스에는 아직 반영하지 않았습니다.</p>
+      </div>
+    </div>
+    <div class="nums" data-rv>
+      <div><div class="n"><span data-to="10">10</span></div><div class="k lab g">시안 화면</div><div class="kk">시안 화면 수</div></div>
+      <div><div class="n"><span data-to="3">3</span></div><div class="k lab g">구성안</div><div class="kk">구성안 A·B·C</div></div>
+      <div><div class="n"><span data-to="0">0</span></div><div class="k lab g">서비스 반영</div><div class="kk">서비스 반영, 다음 과제</div></div>
+    </div>
+    <div class="fbar"><span class="lab">리디자인</span><a class="btn" href="https://claude.ai/artifact/R6SXN7oF1r69JhS25TwQb9">시안 자세히 보기</a></div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="slide pad close" id="contact" aria-label="마무리">
+  <div class="top"><span class="lab">Closing</span><span class="lab g">2026</span><span class="me"><img src="assets/signature.png" alt="">계약스캔 · Kim Sun Jeong</span></div>
+  <h2 class="disp" data-rv style="--d:.1s">Thank you</h2>
+  <p class="say" data-rv style="--d:.2s">계약스캔을 끝까지 읽어 주셔서 감사합니다. 서비스는 로그인 없이 휴대폰에서 바로 써 볼 수 있습니다.</p>
+  <p class="next" data-rv style="--d:.3s">다음 할 일 · 첫 알바 경험자 5명에게 시안으로 사용성 테스트를 해, 4·5단계 개선을 실제 근거로 바꿉니다.</p>
+  <div class="contact">
+    <div><span class="lab">Service</span><p><a href="https://contract-check.zipry1.workers.dev">contract-check 열기</a></p></div>
+    <div><span class="lab">GitHub</span><p><a href="https://github.com/sunjday9672">github.com/sunjday9672</a></p></div>
+    <div><span class="lab">Training</span><p>AX Native Bootcamp 1기(대전)</p></div>
+  </div>
+  <div class="fine">
+    <p>숫자 출처 · 공고 50건과 커뮤니티 글 20건은 알바천국 공개 화면을 2026.11.18~21에 1회 수집해 직접 센 작은 표본입니다. 98.3%, 86.7%는 팀 측정이고, 실제 사용자 테스트는 0건입니다. 퍼소나는 가정입니다.</p>
+    <p>고지 · 알바천국 공개 자료 기반이며 해당 기관과 협업 아님. 법 조문은 국가법령정보센터 원문, 최저임금은 고용노동부 고시를 썼으며 두 기관과 무관합니다. CJ올리브네트웍스는 교육 과정 운영처이며 이 서비스와 무관합니다. 앱 화면은 가상 계약서로 실제 서비스를 쓴 화면이고, Feature 03의 After 화면은 가상 값을 넣은 시안입니다. 이 서비스는 법률 자문이 아닙니다.</p>
+  </div>
+</section>
+
+<script type="application/json" id="edits">{"7.3":{"h":"","x":-3,"y":112},"7.4":{"h":"\u003cbr>"},"1.3":{"h":"사회초년생은 근로계약서를 받아도&nbsp;\u003cb>조건이 법에 맞는지 판단할 기준이 없습니다.\u003c/b>&nbsp;\u003cspan>계약스캔은 서명하기 전에 그 기준을&nbsp;\u003c/span>휴대폰에서 바로 보여 주려고 만들었습니다."},"2.3":{"x":4,"y":12},"6.1":{"x":2,"y":46},"0.1":{"z":0.6},"1.4":{"h":"근로계약서 서명 전 근로조건 점검 지원 — 이 서비스를 어떻게 정의하고, 조사하고, 고쳤는지&nbsp;담은 포트폴리오"}}</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.classList.add('js');
+  const EDIT = /(^|[#?&])edit\b/.test(location.hash + location.search);
+
+  /* ── saved edits (text, size, position) ──
+     The owner's edits live in the JSON block #edits and are applied on load. Each text block gets a key
+     "group.index" in document order (groups = sections, then the tab bar). On the claude.ai link the owner
+     saves by publishing template.html (this page's untouched source) with the new JSON; elsewhere 저장
+     downloads a copy of the file. */
+  const EDITABLE = 'h1,h2,h3,h4,h5,p,dt,dd,li,figcaption,.btn,.lab,.kk,.k,.n,.rows b,.st b,.st em,.pc b,.toc b,.toc span,.cap,.meta,.tab';
+  const targets = [];
+  [...document.querySelectorAll('section'), document.querySelector('.tabs')].forEach((g, gi) => {
+    let i = 0;
+    g.querySelectorAll(EDITABLE).forEach(el => { if (el.parentElement.closest('[data-ek]')) return; el.dataset.ek = gi + '.' + (i++); targets.push(el); });
+  });
+  const ORIG = new Map(targets.map(el => [el, el.innerHTML]));
+  const byKey = (k) => targets.find(el => el.dataset.ek === k);
+  const KEEP = {BR: 1, B: 1, STRONG: 1, EM: 1, I: 1, SMALL: 1, SPAN: 1, A: 1};
+  const clean = (html) => {
+    const t = document.createElement('template'); t.innerHTML = html;
+    const walk = (n) => [...n.childNodes].forEach(c => {
+      if (c.nodeType === 3) return;
+      if (c.nodeType !== 1) { c.remove(); return; }
+      walk(c);
+      if (!KEEP[c.tagName]) { c.replaceWith(...c.childNodes); return; }
+      const href = c.getAttribute('href'), cls = c.getAttribute('class');
+      [...c.attributes].forEach(a => c.removeAttribute(a.name));
+      if (c.tagName === 'A' && href && /^https:\/\//.test(href)) c.setAttribute('href', href);
+      if (cls && /^[a-z0-9 _-]+$/i.test(cls)) c.setAttribute('class', cls);
+    });
+    walk(t.content); return t.innerHTML;
+  };
+  const style = (el, e) => {
+    el.style.zoom = e && e.z && e.z !== 1 ? e.z : '';
+    const x = (e && e.x) || 0, y = (e && e.y) || 0;
+    el.style.position = x || y ? 'relative' : ''; el.style.left = x ? x + 'px' : ''; el.style.top = y ? y + 'px' : '';
+  };
+  let SAVED = {};
+  try { SAVED = JSON.parse(document.getElementById('edits').textContent || '{}') || {}; } catch (e) {}
+  Object.entries(SAVED).forEach(([k, e]) => { const el = byKey(k); if (!el) return; if (typeof e.h === 'string') el.innerHTML = clean(e.h); style(el, e); });
+
+  // editor: open with #edit, Ctrl/⌘+Shift+E, or the ✎ 수정 button
+  let editorOn = false;
+  const openEditor = (pending) => {
+    if (editorOn) return; editorOn = true;
+    root.classList.add('editing'); root.classList.remove('intro'); root.style.overflow = '';
+    const cover = document.querySelector('.cover'); cover.classList.add('go');
+    const state = JSON.parse(JSON.stringify(pending || SAVED));
+    if (pending) Object.entries(pending).forEach(([k, e]) => { const el = byKey(k); if (!el) return; if (typeof e.h === 'string') el.innerHTML = clean(e.h); style(el, e); });
+    let sel = null, dirty = !!pending, alive = true;
+    const panel = document.createElement('div'); panel.className = 'ed-panel';
+    panel.innerHTML = '<span class="ed-sel">고칠 글씨를 누르세요</span>' +
+      '<span class="grp">크기 <button data-a="z-">−</button><b class="ed-z">100%</b><button data-a="z+">+</button></span>' +
+      '<span class="grp">위치 <button data-a="l">←</button><button data-a="u">↑</button><button data-a="d">↓</button><button data-a="r">→</button></span>' +
+      '<span class="grp"><button data-a="reset">원래대로</button></span>' +
+      '<span class="grp"><button data-a="save" class="pri">저장</button><button data-a="close">닫기</button></span>' +
+      '<span class="ed-msg" role="status"></span>';
+    const handle = document.createElement('div'); handle.className = 'ed-handle'; handle.textContent = '⠿ 끌어서 이동'; handle.hidden = true;
+    document.body.append(panel, handle);
+    const q = (s) => panel.querySelector(s), msg = (t) => { q('.ed-msg').textContent = t; };
+    const st = (el) => (state[el.dataset.ek] = state[el.dataset.ek] || {});
+    const place = () => {
+      if (!sel) { handle.hidden = true; return; }
+      const r = sel.getBoundingClientRect(); handle.hidden = false;
+      handle.style.left = Math.max(4, r.left - 3) + 'px'; handle.style.top = Math.max(4, r.top - 26) + 'px';
+    };
+    const refresh = () => {
+      q('.ed-sel').textContent = sel ? '선택: ' + (sel.textContent.trim().slice(0, 14) || '(빈 칸)') : '고칠 글씨를 누르세요';
+      q('.ed-z').textContent = Math.round(((sel && state[sel.dataset.ek] && state[sel.dataset.ek].z) || 1) * 100) + '%';
+      place();
+    };
+    const select = (el) => {
+      if (sel === el) return;
+      if (sel) { sel.removeAttribute('contenteditable'); sel.classList.remove('ed-on'); }
+      sel = el; el.classList.add('ed-on'); el.setAttribute('contenteditable', 'true'); el.focus(); refresh();
+    };
+    const nudge = (dx, dy) => { if (!sel) return msg('먼저 글씨를 누르세요'); const e = st(sel); e.x = (e.x || 0) + dx; e.y = (e.y || 0) + dy; style(sel, e); dirty = true; refresh(); };
+    const zoom = (d) => { if (!sel) return msg('먼저 글씨를 누르세요'); const e = st(sel); e.z = Math.min(3, Math.max(.4, Math.round(((e.z || 1) + d) * 100) / 100)); style(sel, e); dirty = true; refresh(); };
+
+    document.addEventListener('click', (e) => {
+      if (!alive || e.target.closest('.ed-panel,.ed-handle')) return;
+      const el = e.target.closest('[data-ek]');
+      if (e.target.closest('a')) e.preventDefault();
+      if (el) select(el);
+    }, true);
+    document.addEventListener('input', (e) => { if (sel && sel.contains(e.target)) { st(sel).h = sel.innerHTML; dirty = true; refresh(); } });
+    document.addEventListener('paste', (e) => { if (!sel || !sel.contains(e.target)) return; e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text')); });
+    document.addEventListener('keydown', (e) => {
+      if (!sel || !e.altKey || !/^Arrow/.test(e.key)) return; e.preventDefault();
+      const s = e.shiftKey ? 20 : 2; nudge(e.key === 'ArrowLeft' ? -s : e.key === 'ArrowRight' ? s : 0, e.key === 'ArrowUp' ? -s : e.key === 'ArrowDown' ? s : 0);
+    });
+    addEventListener('scroll', place, {passive: true}); addEventListener('resize', place);
+    addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+    // drag the handle to move the selected text
+    handle.addEventListener('pointerdown', (e) => {
+      if (!sel) return; e.preventDefault(); handle.setPointerCapture(e.pointerId);
+      const s0 = st(sel), x0 = s0.x || 0, y0 = s0.y || 0, px = e.clientX, py = e.clientY;
+      const mv = (ev) => { s0.x = Math.round(x0 + ev.clientX - px); s0.y = Math.round(y0 + ev.clientY - py); style(sel, s0); dirty = true; place(); };
+      const up = () => { handle.removeEventListener('pointermove', mv); handle.removeEventListener('pointerup', up); refresh(); };
+      handle.addEventListener('pointermove', mv); handle.addEventListener('pointerup', up);
+    });
+
+    const output = () => {
+      const out = {};
+      Object.entries(state).forEach(([k, e]) => {
+        const el = byKey(k); if (!el) return; const o = {};
+        if (typeof e.h === 'string') { const h = clean(e.h); if (h !== clean(ORIG.get(el))) o.h = h; }
+        if (e.z && e.z !== 1) o.z = e.z;
+        if (e.x) o.x = e.x; if (e.y) o.y = e.y;
+        if (Object.keys(o).length) out[k] = o;
+      });
+      return out;
+    };
+    const putEdits = (html, out) => html.replace(/(<script type="application\/json" id="edits">)[\s\S]*?(<\/script>)/, (m, a, b) => a + JSON.stringify(out).replace(/</g, '\\u003c') + b);
+    const download = (out) => {
+      const c = root.cloneNode(true);
+      c.removeAttribute('class'); c.removeAttribute('style');
+      c.querySelectorAll('.ed-panel,.ed-handle').forEach(n => n.remove());
+      c.querySelectorAll('[contenteditable]').forEach(n => n.removeAttribute('contenteditable'));
+      c.querySelectorAll('.ed-on').forEach(n => n.classList.remove('ed-on'));
+      c.querySelectorAll('[data-ek]').forEach(n => n.removeAttribute('data-ek'));
+      c.querySelectorAll('.tab.on').forEach(t => { t.classList.remove('on'); t.removeAttribute('aria-current'); });
+      c.querySelectorAll('.device').forEach(d => { d.classList.remove('moved', 'done'); d.removeAttribute('data-touched'); });
+      c.querySelectorAll('.prog,.thumb').forEach(n => n.removeAttribute('style'));
+      c.querySelector('.cover').classList.remove('go');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([putEdits('<!DOCTYPE html>\n' + c.outerHTML, out)], {type: 'text/html'}));
+      a.download = '계약스캔_포트폴리오_김선정.html'; document.body.appendChild(a); a.click(); a.remove();
+      dirty = false; msg('수정한 HTML 파일을 받았어요');
+    };
+    const save = async () => {
+      const out = output();
+      const hasRuntime = window.claude && typeof window.claude.use === 'function';
+      if (!hasRuntime) return download(out);
+      msg('저장 중…');
+      const art = await window.claude.use('artifact');
+      if (!art) { dirty = true; return msg('저장은 claude.ai에 로그인한 작성자만 할 수 있어요. 로그인 상태를 확인해 주세요'); }
+      let tpl = null;
+      try { const r = await fetch('template.html', {cache: 'no-store'}); if (r.ok) tpl = await r.text(); } catch (e) {}
+      if (!tpl || !/id="edits"/.test(tpl)) return msg('원본을 불러오지 못해 저장하지 못했어요');
+      try { sessionStorage.setItem('ks-pending-edits', JSON.stringify(out)); } catch (e) {}
+      try {
+        dirty = false; await art.publish(putEdits(tpl, out));
+        try { sessionStorage.removeItem('ks-pending-edits'); } catch (e) {}
+        msg('저장했어요. 새로 불러오는 중…');
+      } catch (err) {
+        const c = err && err.code;
+        if (c === 'conflict') { msg('다른 곳에서 먼저 저장돼 새로 불러와요. 수정한 내용은 다시 열어 드려요'); return; }
+        try { sessionStorage.removeItem('ks-pending-edits'); } catch (e) {}
+        dirty = true;
+        if (['not_writer', 'not_granted', 'consent_required', 'capability_disabled', 'capability_removed', 'not_declared'].includes(c)) msg('이 계정은 보기 전용이라 저장할 수 없어요. 작성자 계정으로 로그인해 주세요');
+        else if (c === 'rate_limited') msg('저장이 너무 잦아요. 잠시 뒤 다시 눌러 주세요');
+        else msg('저장하지 못했어요 (' + (c || '알 수 없는 오류') + ')');
+      }
+    };
+    panel.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
+      if (a === 'z-') zoom(-.1); else if (a === 'z+') zoom(.1);
+      else if (a === 'l') nudge(-4, 0); else if (a === 'r') nudge(4, 0); else if (a === 'u') nudge(0, -4); else if (a === 'd') nudge(0, 4);
+      else if (a === 'reset') { if (!sel) return msg('먼저 글씨를 누르세요'); sel.innerHTML = ORIG.get(sel); delete state[sel.dataset.ek]; style(sel, null); dirty = true; refresh(); }
+      else if (a === 'save') save();
+      else if (a === 'close') {
+        // the artifact viewer blocks confirm(): ask by a second click instead, then close in place (no reload)
+        if (dirty && !b.dataset.sure) { b.dataset.sure = '1'; b.textContent = '버리고 닫기'; msg('저장하지 않은 수정이 있어요. 한 번 더 누르면 버리고 닫아요'); return; }
+        closeEditor();
+      }
+    });
+    const closeEditor = () => {
+      if (sel) { sel.removeAttribute('contenteditable'); sel.classList.remove('ed-on'); }
+      sel = null; dirty = false; editorOn = false; alive = false;
+      targets.forEach(el => { el.innerHTML = ORIG.get(el); style(el, null); });
+      Object.entries(SAVED).forEach(([k, e]) => { const el = byKey(k); if (!el) return; if (typeof e.h === 'string') el.innerHTML = clean(e.h); style(el, e); });
+      panel.remove(); handle.remove(); root.classList.remove('editing');
+      try { if (/[?&]edit\b|#edit/.test(location.href)) history.replaceState(null, '', location.pathname + location.search.replace(/[?&]edit\b/, '')); } catch (e) {}
+    };
+    if (pending) msg('저장되지 않았던 수정을 다시 불러왔어요');
+  };
+  let pend = null; try { pend = JSON.parse(sessionStorage.getItem('ks-pending-edits') || 'null'); sessionStorage.removeItem('ks-pending-edits'); } catch (e) {}
+  if (EDIT || pend) openEditor(pend);
+  addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'E' || e.key === 'e')) { e.preventDefault(); openEditor(); } });
+  document.querySelector('.ed-open').addEventListener('click', () => openEditor());
+
+  /* ── signature intro ──
+     sig-time.png was made from the app's own opening (demo video): red = when the pen reached that pixel, green = ink. */
+  (() => {
+    if (EDIT || editorOn) return;
+    const img = document.querySelector('.sig-cover'), cover = document.querySelector('.cover');
+    const end = () => { root.classList.remove('intro'); root.style.overflow = ''; cover.classList.add('go'); };
+    const failSafe = setTimeout(end, 3500);
+    const src = new Image(); src.src = 'assets/sig-time.png';
+    src.onerror = () => { clearTimeout(failSafe); end(); };
+    src.onload = () => {
+      const W = src.naturalWidth, H = src.naturalHeight;
+      const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.className = 'sig-cv';
+      cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', img.alt);
+      const g = cv.getContext('2d');
+      let T, D;
+      try { g.drawImage(src, 0, 0); const d = g.getImageData(0, 0, W, H).data; T = new Uint8Array(W * H); D = new Uint8Array(W * H);
+        for (let i = 0; i < W * H; i++) { T[i] = d[i * 4]; D[i] = d[i * 4 + 1]; } } catch (e) { clearTimeout(failSafe); end(); return; }
+      // thin the pen line: erode the ink by ~2px on each side (the video stroke is heavy at this size)
+      { const E = new Uint8Array(W * H);
+        for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) { const i = y * W + x;
+          E[i] = Math.min(D[i], D[i - 1], D[i + 1], D[i - W], D[i + W], D[i - 2], D[i + 2], D[i - 2 * W], D[i + 2 * W]); }
+        D = E; }
+      const out = g.createImageData(W, H), o = out.data;
+      for (let i = 0; i < W * H; i++) { o[i * 4] = 18; o[i * 4 + 1] = 18; o[i * 4 + 2] = 18; }
+      const paint = (u) => { const c = u * 262; for (let i = 0; i < W * H; i++) { const dk = D[i]; if (!dk) { o[i * 4 + 3] = 0; continue; } const k = (c - T[i]) / 7; o[i * 4 + 3] = k >= 1 ? dk : k <= 0 ? 0 : dk * k; } g.putImageData(out, 0, 0); };
+      img.replaceWith(cv);
+      if (!root.classList.contains('intro') || scrollY > 10) { clearTimeout(failSafe); paint(1); end(); return; }
+      clearTimeout(failSafe);
+      root.style.overflow = 'hidden';
+      // start big in the middle of the screen
+      const r = cv.getBoundingClientRect();
+      const s = Math.max(1, Math.min(innerWidth * .5, 560) / r.width);
+      const dx = innerWidth / 2 - (r.left + r.width / 2), dy = innerHeight / 2 - (r.top + r.height / 2);
+      cv.style.transform = `translate(${dx}px,${dy}px) scale(${s})`;
+      paint(0);
+      const DRAW = 1700, t0 = performance.now() + 300; let done = false;
+      const settle = () => { if (done) return; done = true; paint(1); cv.classList.add('fly'); cv.style.transform = 'none'; cover.classList.add('go');
+        setTimeout(() => { root.classList.remove('intro'); root.style.overflow = ''; }, 1300); };
+      const tick = (now) => { if (done) return; const u = Math.max(0, Math.min(1, (now - t0) / DRAW)); paint(u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2); if (u < 1) requestAnimationFrame(tick); else setTimeout(settle, 450); };
+      requestAnimationFrame(tick);
+      document.querySelector('.skip').addEventListener('click', settle);
+      addEventListener('keydown', settle, {once: true});
+    };
+  })();
+
+  // reading progress
+  const bar = document.querySelector('.prog');
+  const prog = () => { const max = root.scrollHeight - root.clientHeight; bar.style.transform = 'scaleX(' + (max > 0 ? root.scrollTop / max : 0) + ')'; };
+  addEventListener('scroll', prog, {passive: true}); prog();
+
+  // tab bar: mark the tab of the section in view
+  const tabs = [...document.querySelectorAll('.tab')], strip = document.querySelector('.tabs-in');
+  const secs = tabs.map(t => document.querySelector(t.getAttribute('href')));
+  const mark = () => {
+    const y = innerHeight * .4; let k = -1;
+    secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= y) k = i; });
+    tabs.forEach((t, i) => { const on = i === k; if (on !== t.classList.contains('on')) { t.classList.toggle('on', on); if (on) { t.setAttribute('aria-current', 'true'); strip.scrollLeft = t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2; } else t.removeAttribute('aria-current'); } });
+  };
+  addEventListener('scroll', mark, {passive: true}); addEventListener('resize', mark); mark();
+
+  // scrollable phones: rail thumb and hint
+  const phones = [...document.querySelectorAll('.device.scroll')];
+  phones.forEach(d => {
+    const sc = d.querySelector('.screen'), th = d.querySelector('.thumb'), rail = d.querySelector('.rail');
+    const upd = () => {
+      const max = sc.scrollHeight - sc.clientHeight; if (max <= 0) return;
+      const rh = rail.clientHeight, h = Math.max(24, rh * sc.clientHeight / sc.scrollHeight);
+      th.style.height = h + 'px'; th.style.transform = 'translateY(' + ((rh - h) * sc.scrollTop / max) + 'px)';
+      d.classList.toggle('moved', sc.scrollTop > 30);
+      if (d.dataset.touched && sc.scrollTop > 30) d.classList.add('done');
+    };
+    sc.addEventListener('scroll', upd, {passive: true});
+    ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(ev => d.addEventListener(ev, () => { d.dataset.touched = 1; }, {passive: true}));
+    d.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { sc.scrollBy({top: e.key === 'ArrowDown' ? 80 : -80, behavior: 'smooth'}); e.preventDefault(); } });
+    sc.querySelector('img').addEventListener('load', upd); addEventListener('resize', upd); upd();
+  });
+})();
+</script>
+</body>
+</html>
