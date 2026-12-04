@@ -51,6 +51,24 @@ flowchart LR
 
 <br>
 
+<a href="https://raw.githack.com/sunjday9672/sunjeong2jirung/main/%EA%B3%84%EC%95%BD%EC%8A%A4%EC%BA%94_%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4/index.html"><img src="assets/card-contractscan.svg" width="100%" alt="계약스캔 — 근로계약서 서명 전 근로조건 점검 서비스"></a>
+
+<a href="https://raw.githack.com/sunjday9672/sunjeong2jirung/main/%EA%B3%84%EC%95%BD%EC%8A%A4%EC%BA%94_%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4/index.html"><img src="https://img.shields.io/badge/%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EB%B3%B4%EA%B8%B0-121212?style=flat-square" alt="포트폴리오 보기" height="30"></a>&nbsp;<a href="https://contract-check.zipry1.workers.dev"><img src="https://img.shields.io/badge/%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%8D%A8%20%EB%B3%B4%EA%B8%B0-C8102E?style=flat-square" alt="서비스 써 보기" height="30"></a>&nbsp;<a href="계약스캔_포트폴리오"><img src="https://img.shields.io/badge/%ED%8F%B4%EB%8D%94-2A2520?style=flat-square&logo=github&logoColor=white" alt="폴더" height="30"></a>
+
+<details>
+<summary><b>이 프로젝트에서 한 일</b> — 눌러서 펼치기</summary>
+
+<br>
+
+- **문제:** 알바 · 인턴 사회초년생은 근로계약서를 받아도 조건이 법에 맞는지 판단할 기준이 없습니다. 첫 출근 날 "수습 3개월 90%" 같은 조건을 몇 분 안에 판단해야 합니다.
+- **서비스:** 계약서를 휴대폰으로 찍으면 개인정보를 휴대폰 안에서 가린 뒤 AI가 33개 항목을 두 번 읽습니다. 사용자가 핵심 값을 확인하면 코드가 법 조문으로 위험 · 주의 · 참고를 판정하고, 근거 조문과 대응 방법을 보여 줍니다. 인식 정확도는 가상 계약서 109장 기준 98.3%, 실제 손글씨 7장 기준 86.7%입니다(팀 측정).
+- **내가 한 일:** 소개서에서 서비스가 필요한 근거가 정확도 숫자뿐이어서, 알바천국 공고 50건과 커뮤니티 글 20건을 직접 모아 세고 주장마다 데이터 · 추정 · 가정을 나눠 표시했습니다. 퍼소나 2명과 7단계 고객 여정을 만들고, 그중 4단계(점검 · 가리기)와 5단계(결과 이해) 화면을 시안으로 고쳤습니다. 결과 화면은 '위험'에 놀라 닫지 않도록 "내가 확인한 값 기준의 결과예요" 안내와 펼치는 판정 카드로 바꿨습니다.
+- **역할 분담:** 2026 대한민국 청년 CAREER FAIR AI 해커톤 2인 팀. 개발 · 배포는 팀원이, 문제 정의와 화면 개선은 제가 맡았습니다.
+
+</details>
+
+<br>
+
 ## 02&nbsp; 작업물
 
 <table>
@@ -93,6 +111,8 @@ flowchart LR
 | :-- | :-- |
 | **데이터** | 서울관광재단 MCP (`search_contents` · `get_content_detail` · `get_sync_status`) |
 | **AI** | Claude · Claude Code · LLM으로 성향별 장소 선별과 소개문 생성(기획) |
+| **기획 방법** | 퍼소나 · 고객 여정 지도 · 교차검증 · 벤치마킹 · 5 Whys |
+| **교육** | 2026 K-뉴딜 아카데미 · CJ올리브네트웍스 AX Native Bootcamp 1기(대전) |
 | **화면** | 모바일 웹(여행자) · 데스크톱 웹(재단 관리자), 앱 설치 없이 QR · 링크로 접속 |
 | **언어** | 한국어 · 영어 · 일본어 · 중국어(번체) 우선 |
 
@@ -103,7 +123,8 @@ flowchart LR
 
 <br>
 
-- 2026 서울관광 프롬프톤 출품용 **기획 단계** 작업물입니다. 서울관광재단 · 비짓서울과 공식 관계는 없습니다.
+- 계약스캔은 공개 자료를 바탕으로 했고 해당 기관과 협업하지 않았습니다. **법률 자문이 아닙니다.** 퍼소나 인물은 가정입니다.
+- 서울 런티켓은 2026 서울관광 프롬프톤 출품용 **기획 단계** 작업물입니다. 서울관광재단 · 비짓서울과 공식 관계는 없습니다.
 - 사용 장면의 인물(유키), 연령대, 운영 빈도, 거리 · 시간 같은 일부 수치는 **가정이나 예시**입니다.
 - 포토티켓 시안의 날짜 · 코스 · 스폰서 문구는 예시입니다.
 - 시안 보기 버튼은 raw.githack.com을 거쳐 HTML을 화면으로 보여 줍니다. 안내 화면이 나오면 "Open the page"를 누르세요.
