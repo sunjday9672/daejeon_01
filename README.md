@@ -5,7 +5,7 @@
 
 <a href="01_기획서/서울런티켓_기획서.md"><img src="assets/card-runticket.svg" width="100%" alt="서울 런티켓 — 서울관광 프롬프톤 Track 2"></a>
 
-<a href="https://raw.githack.com/sunjday9672/sunjeong2jirung/main/02_%EB%94%94%EC%9E%90%EC%9D%B8/S1_%EB%85%B8%EC%84%A0%EB%8F%84_%ED%8F%AC%ED%86%A0%ED%8B%B0%EC%BC%93.html"><img src="https://img.shields.io/badge/%ED%8F%AC%ED%86%A0%ED%8B%B0%EC%BC%93%20%EC%8B%9C%EC%95%88%20%EB%B3%B4%EA%B8%B0-C8102E?style=flat-square" alt="포토티켓 시안 보기" height="30"></a>&nbsp;<a href="01_기획서/서울런티켓_기획서.md"><img src="https://img.shields.io/badge/%EA%B8%B0%ED%9A%8D%EC%84%9C%20%EC%9D%BD%EA%B8%B0-151515?style=flat-square" alt="기획서 읽기" height="30"></a>&nbsp;<a href="03_발표자료/서울관광_프롬프톤_진수선찬.pdf"><img src="https://img.shields.io/badge/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C%20PDF-151515?style=flat-square" alt="발표자료 PDF" height="30"></a>&nbsp;<a href="https://prompt2026.sto.or.kr/"><img src="https://img.shields.io/badge/%EB%8C%80%ED%9A%8C%20%EA%B3%B5%EA%B3%A0-151515?style=flat-square" alt="대회 공고" height="30"></a>
+<a href="01_기획서/서울런티켓_기획서.md"><img src="https://img.shields.io/badge/%EA%B8%B0%ED%9A%8D%EC%84%9C%20%EC%9D%BD%EA%B8%B0-151515?style=flat-square" alt="기획서 읽기" height="30"></a>&nbsp;<a href="03_발표자료/서울관광_프롬프톤_진수선찬.pdf"><img src="https://img.shields.io/badge/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C%20PDF-151515?style=flat-square" alt="발표자료 PDF" height="30"></a>&nbsp;<a href="https://prompt2026.sto.or.kr/"><img src="https://img.shields.io/badge/%EB%8C%80%ED%9A%8C%20%EA%B3%B5%EA%B3%A0-151515?style=flat-square" alt="대회 공고" height="30"></a>
 
 <details>
 <summary><b>이 프로젝트에서 한 일</b> — 눌러서 펼치기</summary>
@@ -53,7 +53,7 @@ flowchart LR
 
 <a href="https://raw.githack.com/sunjday9672/sunjeong2jirung/main/%EA%B3%84%EC%95%BD%EC%8A%A4%EC%BA%94_%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4/index.html"><img src="assets/card-contractscan.svg" width="100%" alt="계약스캔 — 주머니 속 노무사, 근로계약서 서명 전 근로조건 점검 서비스"></a>
 
-<a href="https://raw.githack.com/sunjday9672/sunjeong2jirung/main/%EA%B3%84%EC%95%BD%EC%8A%A4%EC%BA%94_%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4/index.html"><img src="https://img.shields.io/badge/%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EB%B3%B4%EA%B8%B0-151515?style=flat-square" alt="포트폴리오 보기" height="30"></a>&nbsp;<a href="https://contract-check.zipry1.workers.dev"><img src="https://img.shields.io/badge/%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%8D%A8%20%EB%B3%B4%EA%B8%B0-C8102E?style=flat-square" alt="서비스 써 보기" height="30"></a>&nbsp;<a href="계약스캔_포트폴리오"><img src="https://img.shields.io/badge/%ED%8F%B4%EB%8D%94-151515?style=flat-square&logo=github&logoColor=white" alt="폴더" height="30"></a>
+<a href="https://raw.githack.com/sunjday9672/sunjeong2jirung/main/%EA%B3%84%EC%95%BD%EC%8A%A4%EC%BA%94_%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4/index.html"><img src="https://img.shields.io/badge/%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EB%B3%B4%EA%B8%B0-151515?style=flat-square" alt="포트폴리오 보기" height="30"></a>&nbsp;<a href="https://contract-check.zipry1.workers.dev"><img src="https://img.shields.io/badge/%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%8D%A8%20%EB%B3%B4%EA%B8%B0-151515?style=flat-square" alt="서비스 써 보기" height="30"></a>&nbsp;<a href="계약스캔_포트폴리오"><img src="https://img.shields.io/badge/%ED%8F%B4%EB%8D%94-151515?style=flat-square&logo=github&logoColor=white" alt="폴더" height="30"></a>
 
 > **주머니 속 노무사.** 계약서를 노무사에게 들고 가기 전에, 서명대 앞에서 휴대폰이 먼저 "이 조항은 확인해 보세요"라고 짚어 줍니다.
 
@@ -78,21 +78,21 @@ flowchart LR
   <tr>
     <td width="50%" valign="top">
       <a href="01_기획서/서울런티켓_기획서.md"><img src="assets/card-plan.svg" width="100%" alt="서울 런티켓 기획서"></a>
-      <p><a href="01_기획서/서울런티켓_기획서.md"><img src="https://img.shields.io/badge/%EA%B8%B0%ED%9A%8D%EC%84%9C%20%EC%9D%BD%EA%B8%B0-C8102E?style=flat-square" alt="기획서 읽기" height="26"></a>&nbsp;<a href="01_기획서"><img src="https://img.shields.io/badge/%ED%8F%B4%EB%8D%94-151515?style=flat-square&logo=github&logoColor=white" alt="폴더" height="26"></a></p>
+      <p><a href="01_기획서/서울런티켓_기획서.md"><img src="https://img.shields.io/badge/%EA%B8%B0%ED%9A%8D%EC%84%9C%20%EC%9D%BD%EA%B8%B0-151515?style=flat-square" alt="기획서 읽기" height="26"></a>&nbsp;<a href="01_기획서"><img src="https://img.shields.io/badge/%ED%8F%B4%EB%8D%94-151515?style=flat-square&logo=github&logoColor=white" alt="폴더" height="26"></a></p>
     </td>
-    <td width="50%" valign="top">
-      <a href="https://raw.githack.com/sunjday9672/sunjeong2jirung/main/02_%EB%94%94%EC%9E%90%EC%9D%B8/S1_%EB%85%B8%EC%84%A0%EB%8F%84_%ED%8F%AC%ED%86%A0%ED%8B%B0%EC%BC%93.html"><img src="assets/card-ticket.svg" width="100%" alt="노선도 포토티켓"></a>
-      <p><a href="https://raw.githack.com/sunjday9672/sunjeong2jirung/main/02_%EB%94%94%EC%9E%90%EC%9D%B8/S1_%EB%85%B8%EC%84%A0%EB%8F%84_%ED%8F%AC%ED%86%A0%ED%8B%B0%EC%BC%93.html"><img src="https://img.shields.io/badge/%ED%8B%B0%EC%BC%93%20%EC%8B%9C%EC%95%88%20%EB%B3%B4%EA%B8%B0-151515?style=flat-square" alt="티켓 시안 보기" height="26"></a>&nbsp;<a href="02_디자인/S1_노선도_포토티켓.png"><img src="https://img.shields.io/badge/%EC%8B%9C%EC%95%88%20%EC%9D%B4%EB%AF%B8%EC%A7%80-151515?style=flat-square" alt="시안 이미지" height="26"></a></p>
-    </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="03_발표자료/서울관광_프롬프톤_진수선찬.pdf"><img src="assets/card-deck.svg" width="100%" alt="서울관광 프롬프톤 발표자료"></a>
       <p><a href="03_발표자료/서울관광_프롬프톤_진수선찬.pdf"><img src="https://img.shields.io/badge/PDF%20%EB%B3%B4%EA%B8%B0-151515?style=flat-square" alt="PDF 보기" height="26"></a>&nbsp;<a href="03_발표자료"><img src="https://img.shields.io/badge/%ED%8F%B4%EB%8D%94-151515?style=flat-square&logo=github&logoColor=white" alt="폴더" height="26"></a></p>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="04_참고자료"><img src="assets/card-notes.svg" width="100%" alt="아이디어 노트"></a>
       <p><a href="04_참고자료/지하철_혼잡_해결_서비스_아이디어.hwpx"><img src="https://img.shields.io/badge/%EB%A9%94%EB%AA%A8%20%ED%8C%8C%EC%9D%BC-151515?style=flat-square" alt="메모 파일" height="26"></a>&nbsp;<a href="04_참고자료"><img src="https://img.shields.io/badge/%ED%8F%B4%EB%8D%94-151515?style=flat-square&logo=github&logoColor=white" alt="폴더" height="26"></a></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://raw.githack.com/sunjday9672/sunjeong2jirung/main/%EA%B3%84%EC%95%BD%EC%8A%A4%EC%BA%94_%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4/index.html"><img src="assets/card-portfolio.svg" width="100%" alt="계약스캔 포트폴리오"></a>
+      <p><a href="https://raw.githack.com/sunjday9672/sunjeong2jirung/main/%EA%B3%84%EC%95%BD%EC%8A%A4%EC%BA%94_%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4/index.html"><img src="https://img.shields.io/badge/%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EB%B3%B4%EA%B8%B0-151515?style=flat-square" alt="포트폴리오 보기" height="26"></a>&nbsp;<a href="계약스캔_포트폴리오"><img src="https://img.shields.io/badge/%ED%8F%B4%EB%8D%94-151515?style=flat-square&logo=github&logoColor=white" alt="폴더" height="26"></a></p>
     </td>
   </tr>
 </table>
@@ -129,7 +129,6 @@ flowchart LR
 - 계약스캔은 공개 자료를 바탕으로 했고 해당 기관과 협업하지 않았습니다. **법률 자문이 아닙니다.** 퍼소나 인물은 가정입니다.
 - 서울 런티켓은 2026 서울관광 프롬프톤 출품용 **기획 단계** 작업물입니다. 서울관광재단 · 비짓서울과 공식 관계는 없습니다.
 - 사용 장면의 인물(유키), 연령대, 운영 빈도, 거리 · 시간 같은 일부 수치는 **가정이나 예시**입니다.
-- 포토티켓 시안의 날짜 · 코스 · 스폰서 문구는 예시입니다.
 - 시안 보기 버튼은 raw.githack.com을 거쳐 HTML을 화면으로 보여 줍니다. 안내 화면이 나오면 "Open the page"를 누르세요.
 
 </details>
